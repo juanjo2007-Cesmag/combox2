@@ -1,10 +1,8 @@
 <?php
     session_start();
-    // Ruta corregida según la estructura de tu proyecto:
     require('config/database.php');
 
     $email  = $_POST['email'] ?? '';
-    // Lee 'psw' (que es el name que tiene tu login.html) o 'passwd'
     $passwd = $_POST['psw'] ?? $_POST['passwd'] ?? '';
     $pass_enc = md5($passwd);
 
@@ -14,11 +12,12 @@
     if($res && pg_num_rows($res) > 0){
         $user = pg_fetch_assoc($res);
 
-        // Guardamos los nombres en la sesión
-        $_SESSION['user_name'] = $user['firstname'];
+        // Guardamos ID, nombres y foto en la sesión
+        $_SESSION['user_id']    = $user['id'];
+        $_SESSION['user_name']  = $user['firstname'];
         $_SESSION['user_lname'] = $user['lastname'];
+        $_SESSION['user_photo'] = $user['photo_url'] ?? '';
 
-        // Redirige al nuevo index.php
         header('Location: index.php');
         exit;
     }else{
